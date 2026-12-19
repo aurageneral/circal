@@ -1,0 +1,19 @@
+All textures: Solar System Scope / INOVE, https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+The source licence statement is on the texture page. Maps are based on NASA imagery and elevation data.
+
+2k_mercury.jpg — https://www.solarsystemscope.com/textures/download/2k_mercury.jpg — CC BY 4.0
+2k_venus_atmosphere.jpg — https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg — CC BY 4.0
+2k_earth_daymap.jpg — https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg — CC BY 4.0
+2k_earth_nightmap.jpg — https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg — CC BY 4.0
+2k_earth_clouds.jpg — https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg — CC BY 4.0
+2k_earth_specular_map.jpg — https://www.solarsystemscope.com/textures/download/2k_earth_specular_map.tif — CC BY 4.0; converted TIFF to JPEG
+2k_mars.jpg — https://www.solarsystemscope.com/textures/download/2k_mars.jpg — CC BY 4.0
+2k_jupiter.jpg — https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg — CC BY 4.0
+2k_saturn.jpg — https://www.solarsystemscope.com/textures/download/2k_saturn.jpg — CC BY 4.0
+2k_saturn_ring_alpha.webp — https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png — CC BY 4.0; converted PNG to WebP
+2k_saturn_ring_alpha.png — https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png — CC BY 4.0; converted from the credited WebP
+2k_uranus.jpg — https://www.solarsystemscope.com/textures/download/2k_uranus.jpg — CC BY 4.0
+2k_neptune.jpg — https://www.solarsystemscope.com/textures/download/2k_neptune.jpg — CC BY 4.0
+2k_stars_milky_way.jpg — https://www.solarsystemscope.com/textures/download/2k_stars_milky_way.jpg — CC BY 4.0
+2k_sun.jpg — https://www.solarsystemscope.com/textures/download/2k_sun.jpg — CC BY 4.0

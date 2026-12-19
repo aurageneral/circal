@@ -1,74 +1,312 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circal — Your whole year in one circle</title>
-<meta name="description" content="Circal is a circular year calendar for iPhone — a 2D ring, an optional 3D belt view, widgets, themes and calendar feeds.">
-<link rel="canonical" href="https://aurageneral.github.io/circal/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta property="og:title" content="Circal — Your whole year in one circle">
-<meta property="og:type" content="website"><meta property="og:url" content="https://aurageneral.github.io/circal/">
-<meta property="og:image" content="https://aurageneral.github.io/circal/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
-<script src="config.js"></script><script src="site.js" defer></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Circal","applicationCategory":"ProductivityApplication","operatingSystem":"iOS","offers":{"@type":"Offer","price":"2.99","priceCurrency":"EUR"},"description":"A circular year calendar for iPhone."}
-</script>
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<nav><a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">Circal</a>
-<div class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="support.html">Support</a><a data-cfg="app-store" href="#">Get the app</a></div></nav>
-<main id="main">
-<header class="hero">
-<div class="copy">
-<h1>Your whole year in one circle</h1>
-<p class="lede">Circal is a circular year calendar for iPhone. See all 365 days at once — your events as arcs around the ring, special days outside it, and an optional 3D belt view of the year.</p>
-<a class="badge" data-cfg="app-store" href="#">Download on the App Store<small>Free to try — <span data-cfg="trial">7</span>-day free trial</small></a>
-<p class="play-soon">Google Play: coming soon</p>
-</div>
-<svg id="heroRing" class="ring" viewBox="0 0 400 400" role="img" aria-label="A circular year calendar with 365 day ticks and a red today pointer"></svg>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circal app website</title>
+<meta name="claude:search" content="Website for Circal, a circular year calendar app for iPhone. Visitors can spin a live demo of the calendar ring inside an iPhone frame, then read about the 2D year ring, the Solar 3D view, widgets, the Lock Screen and the 16-day weather view. Dark space hero with a red accent, like an app landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#0c0d10;--ink:#f5f5f7;--mut:#a1a1a8;--red:#ff3b30;--line:#26272c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:34em}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut);font-size:15px;white-space:nowrap;padding:10px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+@media(max-width:700px){.links{display:none}}
+
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#000;border-radius:12px;padding:8px 18px 8px 14px;min-height:52px;text-decoration:none;line-height:1.1}
+.store svg{width:24px;height:28px;flex:none}
+.store small{display:block;font-size:12px;font-weight:500}
+.store b{font-size:19px;letter-spacing:-.01em}
+nav .store{min-height:40px;padding:4px 12px 4px 10px;border-radius:10px;margin-left:8px}
+nav .store svg{width:16px;height:20px}
+nav .store small{font-size:10px}nav .store b{font-size:14px}
+@media(max-width:700px){nav .store{margin-left:auto}}
+
+.hero{background:radial-gradient(ellipse 70% 60% at 72% 50%,#2a1608 0%,#000 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1 span{display:block;color:var(--mut)}
+.hero .lead{margin:24px 0 32px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* iPhone 17 Pro frame from Apple's product bezels. Screen: 72,69 / 1206x2622 of 1350x2760 */
+.device{--pw:min(360px,80vw);width:var(--pw);aspect-ratio:1350/2760;position:relative;margin:0 auto}
+.device>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.screen{position:absolute;left:5.333%;top:2.5%;width:402px;height:874px;transform-origin:0 0;border-radius:69px;overflow:hidden;background:#efefef;color:#000}
+.sbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 52px;font:600 17px/1 -apple-system,Inter,sans-serif}
+.sbar svg{height:13px}
+.sbar svg g{fill:currentColor}.sbar svg rect[fill=none]{stroke:currentColor}
+.screen iframe{display:block;width:402px;height:790px;border:0;background:transparent;color-scheme:normal}
+.screen i{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:currentColor}
+.try{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:18px;color:var(--mut);font-size:15px;text-align:center}
+.try b{color:var(--ink);font-weight:600}
+.reset{background:none;border:1px solid #3a3b40;color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);padding:28px max(2vw,16px)}
+.facts b{display:block;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.facts span{color:var(--mut);font-size:15px}
+
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+@media(max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px)}
+@media(max-width:820px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(70vw,280px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.shots figure{scroll-snap-align:start}}
+figure{margin:0}
+figcaption{margin-top:18px}
+figcaption h3{margin-bottom:6px}
+figcaption p{color:var(--mut);font-size:16px}
+.shot{filter:drop-shadow(0 24px 40px rgba(0,0,0,.25))}
+
+.light{background:#f5f5f7;color:#111}
+.light .lead,.light figcaption p{color:#55565c}
+.solar{background:radial-gradient(ellipse 60% 50% at 30% 50%,#2b1a07 0%,#000 75%)}
+
+.widgets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);align-items:start}
+.widgets figure{grid-column:span 3}
+.widgets .sq{grid-column:span 2}
+.widgets .wd{grid-column:span 4}
+.widgets img{width:100%;filter:drop-shadow(0 16px 28px rgba(0,0,0,.18))}
+.widgets figcaption{margin-top:12px}
+@media(max-width:820px){.widgets{grid-template-columns:minmax(0,1fr)}.widgets figure,.widgets .sq,.widgets .wd{grid-column:auto}.widgets .sq img{max-width:300px}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.split .shot{width:min(340px,80vw);margin:0 auto}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.split .first{order:-1}}
+ul.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.wall{border-radius:24px;padding:4%;background:radial-gradient(ellipse at 30% 20%,#4a5a78,#1b2233 70%)}
+.wall img{filter:none!important}
+.lock{width:100%}
+
+.get{text-align:center;background:var(--red);color:#fff}
+.get .wrap{max-width:760px;display:grid;justify-items:center;gap:24px}
+.get p{font-size:19px;max-width:32em}
+.get .store{background:#000;color:#fff}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .band{padding-block:40px}
+footer a{color:var(--ink)}
+.note{font-size:13px;color:#77787e}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Circal home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#f5f5f7" stroke-width="2.4"/><line x1="15" y1="15" x2="15" y2="2" stroke="#ff3b30" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="3.5" r="3.2" fill="#ff3b30"/></svg>
+      Circal
+    </a>
+    <div class="links">
+      <a href="#year">Year ring</a>
+      <a href="#solar">Solar 3D</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#weather">Weather</a>
+    </div>
+    <a class="store" href="#get">
+      <svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.800 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.5 3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your whole year in one circle. <span>A calendar that turns like time.</span></h1>
+      <p class="lead">Circal shows the year as a ring: today as a red hand, your plans as coloured markers, and the months ahead always in view. Zoom from the whole year down to a single day, or see the same moment on Earth's orbit around the Sun.</p>
+      <a class="store" href="#get">
+        <svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.5 3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+        <span><small>Download on the</small><b>App Store</b></span>
+      </a>
+    </div>
+    <div>
+      <div class="device" id="demo">
+        <div class="screen" id="screen">
+          <div class="sbar"><span>9:41</span>
+            <svg viewBox="0 0 70 13" aria-hidden="true"><g><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M30 12.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM26.3 8.2a6 6 0 017.4 0l1.4-1.6a8.3 8.3 0 00-10.2 0zM23.7 5.1a10 10 0 0112.6 0l1.4-1.6a12.3 12.3 0 00-15.4 0z"/><rect x="44" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="46" y="2.5" width="18" height="8" rx="2"/><rect x="67.5" y="4.5" width="1.5" height="4" rx=".7" fill-opacity=".4"/></g></svg>
+          </div>
+          <iframe id="app" src="demo/index.html" title="Circal live demo with sample events"></iframe>
+          <i></i>
+        </div>
+        <img src="img/iphone-17-pro.webp" alt="" width="675" height="1380">
+      </div>
+      <div class="try"><span><b>Try it:</b> drag the ring, pinch to zoom. Sample events only.</span><button class="reset" id="reset" type="button">Back to today</button></div>
+    </div>
+  </div>
 </header>
-<section id="features"><h2>Features</h2>
-<div class="features">
-<div class="card"><div class="phone-frame"><img src="assets/app-2d-year.png" alt="Circal 2D year view — the whole year as a ring with month labels and red weekend ticks" loading="lazy"></div><h3>The 2D year</h3><p>Every day of the year in one glance. Events draw as arcs that never overlap; New Year, solstices and equinoxes sit outside the ring.</p></div>
-<div class="card"><div class="phone-frame"><img src="assets/app-3d-belt.png" alt="Circal 3D belt view — the year as an upright loop with horizontal day rungs" loading="lazy"></div><h3>The 3D belt</h3><p>An upright, organic loop of the year — scroll and the belt spins, the camera keeps the days readable.</p></div>
-<div class="card"><div class="widget-frame"><img src="assets/widget-2d-medium.png" alt="Circal Home Screen widget — the circular year in a medium widget" loading="lazy"></div><h3>Widgets</h3><p>Small, medium and large widgets — the ring or the belt, light, dark or transparent, with your upcoming events.</p></div>
-</div></section>
-<section><h2>Make it yours</h2>
-<div class="themes-strip">
-<div class="swatch"><i style="--a:#efefef;--b:#2e2e2e"></i>Light colour</div>
-<div class="swatch"><i style="--a:#2d2d2d;--b:#c4aeff"></i>Dark colour</div>
-<div class="swatch"><i style="--a:#ffffff;--b:#222222"></i>Light</div>
-<div class="swatch"><i style="--a:#111111;--b:#eeeeee"></i>Dark</div>
-<div class="swatch"><i style="--a:#fdf0e8;--b:#0ea5e9"></i>Your theme</div>
-</div></section>
-<section><h2>How it works</h2>
-<ol class="how">
-<li><strong>Connect your calendars.</strong> Apple Calendar syncs straight from the device; Google, Outlook and iCloud calendars join by link — events stay read-only.</li>
-<li><strong>Add your own events.</strong> Recurrence, locations, invitees, notes and notifications — Circal keeps a calendar of its own, and ICS import/export is built in.</li>
-<li><strong>See the year.</strong> Scroll around the ring, zoom in, or switch to the 3D belt. Choose where the year starts and whether time runs clockwise.</li>
-<li><strong>Glance at a widget.</strong> Put the year on your Home Screen — full year, a quarter or one month.</li>
-</ol></section>
-<section id="pricing"><h2>Pricing</h2>
-<div class="pricing">
-<div class="price-card hot"><div class="amount">€<span data-cfg="price-m">2.99</span></div><div class="per">per month</div>
-<ul><li><span data-cfg="trial">7</span>-day free trial</li><li>Everything included</li><li>Cancel anytime</li></ul>
-<a class="badge" data-cfg="app-store" href="#">Start free trial</a></div>
-<div class="price-card"><div class="amount">€<span data-cfg="price-y">24.99</span></div><div class="per">per year</div>
-<ul><li>Same features, lower price</li><li><span data-cfg="trial">7</span>-day free trial</li><li>Cancel anytime</li></ul>
-<a class="badge" data-cfg="app-store" href="#">Start free trial</a></div>
-</div></section>
-<section><h2>Questions</h2>
-<div class="faq">
-<details><summary>Is Circal private?</summary><p>Your calendars stay on your device. Circal reads them through iOS's calendar access, never uploads them, and there are no ads or trackers.</p></details>
-<details><summary>Does it work offline?</summary><p>Yes — the calendar, widgets and synced events work offline. Calendar feeds refresh when you are online.</p></details>
-<details><summary>Is there an Android version?</summary><p>Not yet — Circal is on iPhone first. Google Play is coming soon.</p></details>
-<details><summary>How does the subscription work?</summary><p>A monthly or yearly subscription through your Apple ID, starting with a <span data-cfg="trial">7</span>-day free trial. Cancel anytime in Settings.</p></details>
-<details><summary>How do I cancel?</summary><p>In iPhone Settings → your Apple ID → Subscriptions → Circal. Access stays until the period ends.</p></details>
-</div></section>
-</main>
+
+<section class="facts" aria-label="Highlights">
+  <div><b>365 days</b><span>on one ring, with week numbers</span></div>
+  <div><b>Year to seconds</b><span>one continuous zoom</span></div>
+  <div><b>2D and Solar 3D</b><span>two ways to see time</span></div>
+  <div><b>Home and Lock Screen</b><span>widgets as a circle or an ellipse</span></div>
+</section>
+
+<section class="band light" id="year">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>See what's coming. Not just this week.</h2>
+      <p class="lead">A normal calendar shows one month at a time. Circal shows the whole year and its rhythm: holidays, solstices and your own plans on the same ring.</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img class="shot" src="img/year.webp" alt="Circal year view: the whole year as a ring with upcoming events" loading="lazy" width="675" height="1380">
+        <figcaption><h3>The year</h3><p>Months laid out like a clock face, today marked with a red hand.</p></figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="img/month.webp" alt="Circal zoomed in to one month with event labels" loading="lazy" width="675" height="1380">
+        <figcaption><h3>Closer in</h3><p>Pinch in and days, weeks and event names come into focus.</p></figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="img/list.webp" alt="Circal list view under a small year ring" loading="lazy" width="675" height="1380">
+        <figcaption><h3>List</h3><p>When you need exact times, your events open as a list beside the ring.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band solar" id="solar">
+  <div class="wrap split">
+    <img class="shot first" src="img/solar.webp" alt="Circal Solar 3D: the year as Earth's orbit around the Sun with events on it" loading="lazy" width="675" height="1380">
+    <div>
+      <h2>Your calendar on Earth's orbit.</h2>
+      <p class="lead" style="margin-top:20px">Solar 3D puts your days where they really are: on Earth's path around the Sun. Equinoxes, solstices and the point farthest from the Sun are marked on the orbit, and your events ride along with them.</p>
+      <ul class="ticks">
+        <li>The year as a real orbit, with the other planets on theirs</li>
+        <li>Zoom from the whole Solar System down to hours, minutes and seconds</li>
+        <li>Focus on any planet and watch it turn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="widgets">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The year on your Home Screen.</h2>
+      <p class="lead">Widgets show the date, the year ring and what's next. Pick a circle or an ellipse, light or dark, the calendar or the Solar System.</p>
+    </div>
+    <div class="widgets">
+      <figure><img src="img/widget-medium-dark.webp" alt="Dark medium widget: year ring, large date and upcoming events" loading="lazy" width="1456" height="680"><figcaption><p>Dark, with the date up front</p></figcaption></figure>
+      <figure><img src="img/widget-solar.webp" alt="Solar widget: Earth on its orbit with upcoming events" loading="lazy" width="1456" height="680"><figcaption><p>Solar: the year as the Solar System</p></figcaption></figure>
+      <figure class="sq"><img src="img/widget-small.webp" alt="Small round widget with today's date" loading="lazy" width="680" height="680"><figcaption><p>Small circle</p></figcaption></figure>
+      <figure class="wd"><div class="wall"><img src="img/lock-ellipse.webp" alt="Ellipse year ring with events and weather" loading="lazy" width="1480" height="632"></div><figcaption><p>Ellipse with events and weather</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lock">
+  <div class="wrap split">
+    <div>
+      <h2>A Lock Screen that tells you more.</h2>
+      <p class="lead" style="margin-top:20px">Circal fits on the Lock Screen too: the year ring as an ellipse, today and your next plans in one glance. In Options you choose the view, the ring shape and how much time it covers.</p>
+      <ul class="ticks">
+        <li>Calendar, calendar with weather, or Solar</li>
+        <li>Circle or ellipse</li>
+        <li>From one month to the whole year</li>
+      </ul>
+    </div>
+    <div class="wall lock"><img src="img/lock-circle.webp" alt="Lock Screen: the year ring as a circle with the date and upcoming events" loading="lazy" width="1480" height="632"></div>
+  </div>
+</section>
+
+<section class="band" id="weather" style="background:var(--bg2)">
+  <div class="wrap split">
+    <img class="shot first" src="img/weather.webp" alt="Circal 16-day weather view with hourly temperature, rain and wind" loading="lazy" width="675" height="1380">
+    <div>
+      <h2>Weather next to your plans.</h2>
+      <p class="lead" style="margin-top:20px">See at once whether it will snow on the day of your trip. Zoom all the way in and Circal shows a 16-day forecast, with hourly temperature, rain, snow, wind, cloud and UV.</p>
+      <ul class="ticks">
+        <li>16 days ahead, beside your calendar</li>
+        <li>Hourly curves for every day</li>
+        <li>Weather in the widgets too</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="wrap">
+    <h2>Get Circal for iPhone.</h2>
+    <p>See your whole year, every day.</p>
+    <a class="store" href="#get">
+      <svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.5 3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
+  </div>
+</section>
+
 <footer>
-<nav><div class="links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@circal.app" data-cfg="email">hello@circal.app</a></div></nav>
-<p>© <span data-year>2026</span> Circal · Made for iPhone</p>
+  <div class="band">
+    <div class="wrap">
+      <a class="logo" href="#top">
+        <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#f5f5f7" stroke-width="2.4"/><line x1="15" y1="15" x2="15" y2="2" stroke="#ff3b30" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="3.5" r="3.2" fill="#ff3b30"/></svg>
+        Circal
+      </a>
+      <span>Part of a family of apps · <a href="#top" id="company">All apps</a> · <a href="#top">Privacy</a> · <a href="#top">Support</a></span>
+      <span class="note">Screenshots and the demo use sample events.</span>
+    </div>
+  </div>
 </footer>
-</body></html>
+
+<script>
+{
+  const dev = document.getElementById('demo');
+  const scr = document.getElementById('screen');
+  const fit = () => { scr.style.transform = 'scale(' + (dev.clientWidth * 0.8933 / 402) + ')'; };
+  const ro = new ResizeObserver(fit); ro.observe(dev); fit();
+  // Status bar and home-indicator strip take the app's own background, so the app reads edge to edge in light and dark themes.
+  const frame = document.getElementById('app');
+  const bgAt = (doc, x, y) => {
+    let el = doc.elementFromPoint(x, y);
+    while (el) {
+      const c = getComputedStyle(el).backgroundColor;
+      if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c;
+      el = el.parentElement;
+    }
+    return null;
+  };
+  const ink = (c) => { const m = c.match(/[\d.]+/g).map(Number); return (0.299*m[0] + 0.587*m[1] + 0.114*m[2]) > 140 ? '#000' : '#fff'; };
+  const paint = (top, bot) => {
+    if (top) { scr.style.background = top; scr.querySelector('.sbar').style.color = ink(top); }
+    if (bot) { scr.querySelector('i').style.background = ink(bot); scr.style.backgroundImage = 'linear-gradient(transparent 50%,' + bot + ' 50%)'; }
+  };
+  addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.data && e.data.circalBg) paint(e.data.circalBg.top, e.data.circalBg.bot); });
+  const sync = () => {
+    try {
+      const doc = frame.contentDocument; if (!doc || !doc.body) return;
+      const top = bgAt(doc, 201, 2), bot = bgAt(doc, 6, 788);
+      if (top) { scr.style.background = top; scr.querySelector('.sbar').style.color = ink(top); }
+      if (bot) { scr.style.setProperty('--bot', bot); scr.querySelector('i').style.background = ink(bot); scr.style.backgroundImage = 'linear-gradient(transparent 50%,' + bot + ' 50%)'; }
+    } catch (e) { /* demo frame not readable */ }
+  };
+  setInterval(sync, 400);
+  document.getElementById('reset').addEventListener('click', () => {
+    document.getElementById('app').src = 'demo/index.html?r=' + Date.now();
+  });
+}
+</script>
+</body>
+</html>

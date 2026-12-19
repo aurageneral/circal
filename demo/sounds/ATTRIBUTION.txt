@@ -1,0 +1,4 @@
+Click Soft by Kenney (CC0)
+Source: https://www.soundcn.xyz/r/click-soft.json
+Original collection: https://kenney.nl/
+The sample is used for calendar event hover and selection, not the day-scroll tick.
