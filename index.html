@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circal app website</title>
 <meta name="claude:search" content="Website for Circal, a circular year calendar app for iPhone. Visitors can spin a live demo of the calendar ring inside an iPhone frame, then read about the 2D year ring, the Solar 3D view, widgets, the Lock Screen and the 16-day weather view. Dark space hero with a red accent, like an app landing page.">
+<meta name="description" content="Circal is a circular year calendar for iPhone. Try the live demo: spin the year ring, zoom in, and see your year on Earth's orbit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circal">
+<meta property="og:description" content="Your whole year in one circle. Try the live demo.">
+<meta property="og:url" content="https://aurageneral.github.io/circal/">
+<meta property="og:image" content="https://aurageneral.github.io/circal/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Circal logo with the name Circal under it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Circal">
+<meta name="twitter:description" content="Your whole year in one circle. Try the live demo.">
+<meta name="twitter:image" content="https://aurageneral.github.io/circal/og-image.png">
+<link rel="artifact-thumbnail" href="og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +70,8 @@ nav .store small{font-size:10px}nav .store b{font-size:14px}
 .sbar svg g{fill:currentColor}.sbar svg rect[fill=none]{stroke:currentColor}
 .screen iframe{display:block;width:402px;height:790px;border:0;background:transparent;color-scheme:normal}
 .screen i{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:currentColor}
+.tryhead{text-align:center;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.01em;margin:0 0 18px;color:var(--ink)}
+.tryhead i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--red)}
 .try{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:18px;color:var(--mut);font-size:15px;text-align:center}
 .try b{color:var(--ink);font-weight:600}
 .reset{background:none;border:1px solid #3a3b40;color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
@@ -142,6 +158,7 @@ footer a{color:var(--ink)}
       </a>
     </div>
     <div>
+      <p class="tryhead"><i></i>Try it in action</p>
       <div class="device" id="demo">
         <div class="screen" id="screen">
           <div class="sbar"><span>9:41</span>
