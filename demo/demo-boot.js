@@ -7,6 +7,7 @@
   var at = function(m){ var d=new Date(base); d.setMinutes(d.getMinutes()+m); return d.toISOString(); };
   var events = EV.map(function(e,i){ return { id:'demo-'+i, title:e.t, start:at(e.s), end:at(e.e), allDay:!!e.a, color:e.c }; });
   var data = { 'circular-calendar-events-v1': JSON.stringify(events) };
+  if (/[?&]view=space\b/.test(location.search)) data['calendar-options'] = JSON.stringify({ startupView: 'space' });
   var mem = {
     getItem:function(k){ return Object.prototype.hasOwnProperty.call(data,k)?data[k]:null; },
     setItem:function(k,v){ data[k]=String(v); },
@@ -67,7 +68,7 @@
 })();
 // Tell the website frame the app's top and bottom background, so the phone's status bar and home strip match it.
 (function(){
-  function bgAt(x,y){ var el=document.elementFromPoint(x,y); while(el){ var c=getComputedStyle(el).backgroundColor; if(c && c!=='transparent' && !/,\s*0\)$/.test(c)) return c; el=el.parentElement; } return null; }
+  function bgAt(x,y){ var el=document.elementFromPoint(x,y); if(el && el.closest && el.closest('canvas,.calendar-3d-stage')) return 'rgb(0, 0, 0)'; while(el){ var c=getComputedStyle(el).backgroundColor; if(c && c!=='transparent' && !/,\s*0\)$/.test(c)) return c; el=el.parentElement; } return null; }
   setInterval(function(){
     if (window.parent === window || !document.body) return;
     try { window.parent.postMessage({ circalBg: { top: bgAt(innerWidth/2, 2), bot: bgAt(6, innerHeight-2) } }, '*'); } catch(e){}
